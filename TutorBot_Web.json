@@ -22,8 +22,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        288,
-        -416
+        272,
+        -752
       ],
       "id": "865017ea-218c-4e7d-8c57-6267f388df1e",
       "name": "Leer_TUTORES",
@@ -55,8 +55,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        288,
-        64
+        224,
+        -288
       ],
       "id": "df76485b-7b8d-4eba-98a8-6fc61acf678a",
       "name": "Leer_DISPONIBILIDAD",
@@ -88,8 +88,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        288,
-        -160
+        240,
+        -512
       ],
       "id": "f46d7d48-bd86-48ee-bf65-4c685a9e79e0",
       "name": "Leer_SESSIONS",
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "numberInputs": 4
+        "numberInputs": 5
       },
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
@@ -242,8 +242,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        1088,
-        304
+        1344,
+        112
       ],
       "id": "c3a3da9f-f489-4787-95b2-14e5037a40bc",
       "name": "If"
@@ -357,8 +357,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        1760,
-        368
+        1888,
+        208
       ],
       "id": "a18fff15-5d06-4361-a495-1248e04849de",
       "name": "Guardar_TUTORIA",
@@ -475,7 +475,7 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        2336,
+        2464,
         32
       ],
       "id": "1a359584-e8e7-4001-bd77-8ac87f6f7d1e",
@@ -516,8 +516,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        992,
-        -624
+        1184,
+        -816
       ],
       "id": "16b45600-9cd1-4333-9249-fc0fa38cbdcb",
       "name": "IF_Cancelar"
@@ -671,8 +671,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        304,
-        320
+        208,
+        -48
       ],
       "id": "f1bf2ed6-82cf-4c6a-bbc6-a7232c737515",
       "name": "Leer_TUTORIAS",
@@ -817,8 +817,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        2272,
-        -560
+        2544,
+        -688
       ],
       "id": "f8d883d3-10a3-4748-aab4-b0e9c770f01d",
       "name": "Send a text message",
@@ -865,6 +865,207 @@
       ],
       "id": "492df426-a30a-4ef6-ab37-a959e998c480",
       "name": "IF_Id_Dispo"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1qnV6B48Hc5-C8FhiSTTlaoi6_Ks5_G78KGjIIIu_wug",
+          "mode": "list",
+          "cachedResultName": "TutorBot_DB",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qnV6B48Hc5-C8FhiSTTlaoi6_Ks5_G78KGjIIIu_wug/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 527781803,
+          "mode": "list",
+          "cachedResultName": "ESTUDIANTES",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qnV6B48Hc5-C8FhiSTTlaoi6_Ks5_G78KGjIIIu_wug/edit#gid=527781803"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        192,
+        160
+      ],
+      "id": "40263bc4-1bd8-432f-be03-4e8dce3733a1",
+      "name": "Leer_ESTUDIANTES",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "SYqcFZAAx6wfW68q",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "5c9badbe-42b3-4272-a36f-f0536a0f46a4",
+              "leftValue": "={{ $json.accion_ver_puntos }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1504,
+        464
+      ],
+      "id": "c6c00802-669c-4ab2-add6-0b10e1622a97",
+      "name": "IF_Ver_Puntos"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a010d69d-446c-40f0-8013-71bf69813008",
+              "name": "puntos_nuevos",
+              "value": "={{ $json.tutorias_finalizadas * 10 }}",
+              "type": "string"
+            },
+            {
+              "id": "b60520f0-0c3c-4785-8d16-7f8e24f7cc76",
+              "name": "puntos",
+              "value": "={{ Number($json.puntos_actuales || 0) + ($json.tutorias_finalizadas * 10) }}",
+              "type": "string"
+            },
+            {
+              "id": "9e03fca6-a13d-4ec2-ba93-ef2ce0498c61",
+              "name": "mensaje_telegram",
+              "value": "=Hola {{ $json.nombre_estudiante }}, actualmente tienes 🏆 {{ Number($json.puntos_actuales || 0) + ($json.tutorias_finalizadas * 10) }} puntos acumulados por tu constancia académica. ¡Sigue asistiendo a tus tutorías!",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1952,
+        448
+      ],
+      "id": "f0cea50c-62ee-4433-b923-da4e2e9092c3",
+      "name": "Calcular_Puntos"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1qnV6B48Hc5-C8FhiSTTlaoi6_Ks5_G78KGjIIIu_wug",
+          "mode": "list",
+          "cachedResultName": "TutorBot_DB",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qnV6B48Hc5-C8FhiSTTlaoi6_Ks5_G78KGjIIIu_wug/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 527781803,
+          "mode": "list",
+          "cachedResultName": "ESTUDIANTES",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qnV6B48Hc5-C8FhiSTTlaoi6_Ks5_G78KGjIIIu_wug/edit#gid=527781803"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "telegram_user": "={{ $('Cerebro_Wizard').item.json.telegram_user_objetivo }}",
+            "puntos": "={{ $json.puntos }}"
+          },
+          "matchingColumns": [
+            "telegram_user"
+          ],
+          "schema": [
+            {
+              "id": "chat_id",
+              "displayName": "chat_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "telegram_user",
+              "displayName": "telegram_user",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nombre",
+              "displayName": "nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "puntos",
+              "displayName": "puntos",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2336,
+        -320
+      ],
+      "id": "f81f714f-7653-4e1f-bb8d-30e9b8b18b97",
+      "name": "Actualizar_ESTUDIANTES",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "SYqcFZAAx6wfW68q",
+          "name": "Google Sheets account"
+        }
+      }
     }
   ],
   "pinData": {},
@@ -922,6 +1123,11 @@
           },
           {
             "node": "IF_Asignar",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "IF_Ver_Puntos",
             "type": "main",
             "index": 0
           }
@@ -1004,6 +1210,11 @@
             "node": "Leer_TUTORIAS",
             "type": "main",
             "index": 0
+          },
+          {
+            "node": "Leer_ESTUDIANTES",
+            "type": "main",
+            "index": 0
           }
         ]
       ]
@@ -1057,6 +1268,11 @@
             "node": "Leer_TUTORES",
             "type": "main",
             "index": 0
+          },
+          {
+            "node": "Leer_ESTUDIANTES",
+            "type": "main",
+            "index": 0
           }
         ]
       ]
@@ -1093,6 +1309,50 @@
           }
         ]
       ]
+    },
+    "Leer_ESTUDIANTES": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "IF_Ver_Puntos": {
+      "main": [
+        [
+          {
+            "node": "Calcular_Puntos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calcular_Puntos": {
+      "main": [
+        [
+          {
+            "node": "Actualizar_ESTUDIANTES",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Actualizar_ESTUDIANTES": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
@@ -1100,7 +1360,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "8af84276-b4a7-45f2-bf1f-6dbd9a49a28c",
+  "versionId": "83a98306-76c2-472c-bc2b-29ae6d4c7848",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "99342d96e4853d9fd9eb76e61fe7cd8ea120e62fd269abee0d1dc9946e48d2f2"
